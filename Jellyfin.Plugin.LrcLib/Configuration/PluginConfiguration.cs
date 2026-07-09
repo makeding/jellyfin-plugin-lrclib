@@ -1,6 +1,6 @@
 ﻿using MediaBrowser.Model.Plugins;
 
-namespace Jellyfin.Plugin.LrcLib.Configuration;
+namespace Jellyfin.Plugin.HLrcLib.Configuration;
 
 /// <summary>
 /// Configuration for LrcLib.
@@ -11,6 +11,11 @@ public class PluginConfiguration : BasePluginConfiguration
     /// Gets or sets a value indicating whether to use strict search.
     /// </summary>
     public bool UseStrictSearch { get; set; } = true;
+
+    /// <summary>
+    /// Gets or sets a value indicating whether instrumental versions can reuse matching vocal lyrics.
+    /// </summary>
+    public bool UseInstrumentalFallback { get; set; } = true;
 
     /// <summary>
     /// Gets or sets a value indicating whether to exclude artist name.

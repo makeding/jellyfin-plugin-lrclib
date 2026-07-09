@@ -2,6 +2,8 @@
 
     <PropertyGroup>
         <TargetFramework>net9.0</TargetFramework>
+        <AssemblyName>Jellyfin.Plugin.HLrcLib</AssemblyName>
+        <RootNamespace>Jellyfin.Plugin.HLrcLib</RootNamespace>
         <GenerateDocumentationFile>true</GenerateDocumentationFile>
         <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
         <Nullable>enable</Nullable>

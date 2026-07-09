@@ -1,12 +1,12 @@
 ﻿using System;
 using System.Collections.Generic;
-using Jellyfin.Plugin.LrcLib.Configuration;
+using Jellyfin.Plugin.HLrcLib.Configuration;
 using MediaBrowser.Common.Configuration;
 using MediaBrowser.Common.Plugins;
 using MediaBrowser.Model.Plugins;
 using MediaBrowser.Model.Serialization;
 
-namespace Jellyfin.Plugin.LrcLib;
+namespace Jellyfin.Plugin.HLrcLib;
 
 /// <summary>
 /// LrcLib plugin.
@@ -25,10 +25,10 @@ public class LrcLibPlugin : BasePlugin<PluginConfiguration>, IHasWebPages
     }
 
     /// <inheritdoc />
-    public override string Name => "LrcLib Lyrics";
+    public override string Name => "HLrcLib Lyrics";
 
     /// <inheritdoc />
-    public override Guid Id => Guid.Parse("D106EBE6-9CA8-4FBC-9CD1-A92A213DA9F9");
+    public override Guid Id => Guid.Parse("0DE20B0F-A209-4A8D-A9F8-80CE875C0B85");
 
     /// <summary>
     /// Gets the current plugin instance.

@@ -1,6 +1,6 @@
 using System.Text.Json.Serialization;
 
-namespace Jellyfin.Plugin.LrcLib.Models;
+namespace Jellyfin.Plugin.HLrcLib.Models;
 
 /// <summary>
 /// Response model.

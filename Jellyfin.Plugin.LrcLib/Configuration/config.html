@@ -1,7 +1,7 @@
 ﻿<!DOCTYPE html>
 <html lang="en-US">
 <head>
-    <title>LrcLib</title>
+    <title>HLrcLib</title>
 </head>
 <body>
     <div id="lrclibConfigurationPage" data-role="page" class="page type-interior pluginConfigurationPage">
@@ -10,11 +10,15 @@
                 <form class="gotifyConfigurationForm">
                     <div class="verticalSection verticalSection-extrabottompadding">
                         <div class="sectionTitleContainer flex align-items-center">
-                            <h2 class="sectionTitle">LrcLib Settings:</h2>
+                            <h2 class="sectionTitle">HLrcLib Settings:</h2>
                         </div>
                         <label class="checkboxContainer">
                             <input is="emby-checkbox" type="checkbox" id="useStrictSearch" />
                             <span>Use strict search.</span>
+                        </label>
+                        <label class="checkboxContainer">
+                            <input is="emby-checkbox" type="checkbox" id="useInstrumentalFallback" />
+                            <span>Use instrumental/off vocal fallback.</span>
                         </label>
                         <label class="checkboxContainer" id="excludeArtistNameLabel">
                             <input is="emby-checkbox" type="checkbox" id="excludeArtistName" />
@@ -36,13 +40,14 @@
         </div>
         <script type="text/javascript">
         var LrcLibPluginConfiguration = {
-            uniquePluginId: "d106ebe6-9ca8-4fbc-9cd1-a92a213da9f9",
+            uniquePluginId: "0de20b0f-a209-4a8d-a9f8-80ce875c0b85",
 
             loadConfiguration: function () {
                 Dashboard.showLoadingMsg();
 
                 ApiClient.getPluginConfiguration(LrcLibPluginConfiguration.uniquePluginId).then(function (config) {
                     document.querySelector('#useStrictSearch').checked = config.UseStrictSearch;
+                    document.querySelector('#useInstrumentalFallback').checked = config.UseInstrumentalFallback !== false;
 
                     if (config.UseStrictSearch) {
                         document.querySelector('#excludeArtistNameLabel').classList.add('hide');
@@ -60,6 +65,7 @@
                 ApiClient.getPluginConfiguration(LrcLibPluginConfiguration.uniquePluginId).then(function (config) {
 
                     config.UseStrictSearch = document.querySelector('#useStrictSearch').checked;
+                    config.UseInstrumentalFallback = document.querySelector('#useInstrumentalFallback').checked;
                     config.ExcludeArtistName = document.querySelector('#excludeArtistName').checked;
                     config.ExcludeAlbumName = document.querySelector('#excludeAlbumName').checked;
 
