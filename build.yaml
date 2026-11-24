@@ -1,6 +1,6 @@
 name: "HLrcLib Lyrics"
 guid: "0DE20B0F-A209-4A8D-A9F8-80CE875C0B85"
-version: 3
+version: 5
 targetAbi: "10.11.0.0"
 framework: "net9.0"
 owner: "jellyfin"
@@ -12,6 +12,5 @@ category: "Music"
 artifacts:
   - "Jellyfin.Plugin.HLrcLib.dll"
 changelog: |-
-  - Jellyfin 10.11 support (#25) @crobibero
-  - Update plugin name (#12) @thornbill
-  - Update PluginConfiguration comment (#10) @scampower3
+  - Unstable: Update to latest Jellyfin preview packages (#36) @crobibero, @jellyfin-bot
+  - Modernize Analyzers and add synced lyric option (#44) @Shadowghost, @crobibero
