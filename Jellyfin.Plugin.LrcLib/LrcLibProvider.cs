@@ -31,7 +31,7 @@ public partial class LrcLibProvider : ILyricProvider
     private const string PlainSuffix = "plain";
     private const string SyncedFormat = "lrc";
     private const string PlainFormat = "txt";
-    private const double InstrumentalDurationToleranceSeconds = 3;
+    internal const double InstrumentalDurationToleranceSeconds = 3;
 
     private readonly IHttpClientFactory _httpClientFactory;
     private readonly ILogger<LrcLibProvider> _logger;
@@ -414,7 +414,7 @@ public partial class LrcLibProvider : ILyricProvider
         return request.ArtistNames?.Any(IsGenericInstrumentalName) == true;
     }
 
-    private static bool ContainsInstrumentalMarker(string? value)
+    internal static bool ContainsInstrumentalMarker(string? value)
     {
         if (string.IsNullOrWhiteSpace(value))
         {
@@ -449,7 +449,7 @@ public partial class LrcLibProvider : ILyricProvider
             || !string.IsNullOrEmpty(response.PlainLyrics);
     }
 
-    private static bool IsSameTrackName(string expected, string? actual)
+    internal static bool IsSameTrackName(string expected, string? actual)
     {
         return string.Equals(
             NormalizeForComparison(expected),

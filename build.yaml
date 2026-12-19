@@ -1,6 +1,6 @@
 name: "HLrcLib Lyrics"
 guid: "0DE20B0F-A209-4A8D-A9F8-80CE875C0B85"
-version: "5.0.0.3"
+version: "5.0.0.4"
 targetAbi: "10.11.0.0"
 framework: "net9.0"
 owner: "jellyfin"

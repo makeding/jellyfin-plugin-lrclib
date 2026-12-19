@@ -136,6 +136,47 @@ public sealed class HLrcLibController : ControllerBase
     }
 
     /// <summary>
+    /// Finds the matching vocal or instrumental version in an album.
+    /// </summary>
+    /// <param name="itemId">Current audio item.</param>
+    /// <param name="albumId">Album containing both versions.</param>
+    /// <param name="userId">Authenticated user identifier.</param>
+    /// <returns>The matching audio item and current version type.</returns>
+    [HttpGet("AudioVariant")]
+    [Authorize]
+    public IActionResult GetAudioVariant([FromQuery] Guid itemId, [FromQuery] Guid albumId, [FromQuery] Guid userId)
+    {
+        var user = _userManager.GetUserById(userId);
+        var query = new InternalItemsQuery(user)
+        {
+            IncludeItemTypes = [BaseItemKind.Audio],
+            Recursive = true,
+            IsVirtualItem = false,
+            ParentId = albumId,
+        };
+        var tracks = _libraryManager.GetItemList(query).OfType<Audio>().ToList();
+        var current = tracks.FirstOrDefault(item => item.Id == itemId);
+        if (current is null)
+        {
+            return NotFound();
+        }
+
+        var instrumental = LrcLibProvider.ContainsInstrumentalMarker(current.Name);
+        var candidates = tracks.Where(item =>
+                item.Id != current.Id
+                && LrcLibProvider.ContainsInstrumentalMarker(item.Name) != instrumental
+                && LrcLibProvider.IsSameTrackName(current.Name, item.Name)
+                && current.RunTimeTicks.HasValue
+                && item.RunTimeTicks.HasValue
+                && Math.Abs(item.RunTimeTicks.Value - current.RunTimeTicks.Value) <= TimeSpan.FromSeconds(LrcLibProvider.InstrumentalDurationToleranceSeconds).Ticks)
+            .Take(2)
+            .ToList();
+        var options = new DtoOptions(true) { EnableImages = true, EnableUserData = true };
+        var variant = candidates.Count == 1 ? _dtoService.GetBaseItemDto(candidates[0], options, user) : null;
+        return Ok(new { instrumental, item = variant });
+    }
+
+    /// <summary>
     /// Annotates Japanese lyric lines with kana ruby spans.
     /// </summary>
     /// <param name="request">The lyric lines and optional kana mode.</param>
