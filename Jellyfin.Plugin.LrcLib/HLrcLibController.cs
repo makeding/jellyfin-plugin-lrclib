@@ -128,7 +128,7 @@ public sealed class HLrcLibController : ControllerBase
             EnableUserData = true,
         };
 
-        var dtos = _dtoService.GetBaseItemDtos(pageItems, dtoOptions, user);
+        var dtos = pageItems.Select(item => _dtoService.GetBaseItemDto(item, dtoOptions, user)).ToArray();
         return Ok(new QueryResult<BaseItemDto>(safeStart, ordered.Count, dtos));
     }
 

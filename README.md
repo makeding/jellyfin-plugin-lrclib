@@ -19,3 +19,9 @@
 </div>
 
 </p>
+
+## Build the plugin repository
+
+Run `nix-shell --run 'python3 package.py'`. Upload the files in `dist/` to
+`https://lrclib.pages.dev/`; the Jellyfin repository URL is
+`https://lrclib.pages.dev/repo.json`.

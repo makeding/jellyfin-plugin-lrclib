@@ -3,6 +3,7 @@
 pkgs.mkShell {
   packages = [
     pkgs.dotnet-sdk_9
+    (pkgs.python3.withPackages (ps: [ ps.pyyaml ]))
   ];
 
   shellHook = ''
