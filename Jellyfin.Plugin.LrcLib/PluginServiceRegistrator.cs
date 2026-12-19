@@ -20,6 +20,7 @@ public class PluginServiceRegistrator : IPluginServiceRegistrator
     {
         ArgumentNullException.ThrowIfNull(applicationHost);
 
+        serviceCollection.AddSingleton<JapaneseRubyService>();
         serviceCollection.AddHttpClient(LrcLibPlugin.HttpClientName, client =>
             {
                 client.DefaultRequestHeaders.UserAgent.Add(new ProductInfoHeaderValue(
