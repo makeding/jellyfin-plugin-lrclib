@@ -104,6 +104,7 @@ public sealed class JapaneseRubyService : IDisposable
         }
 
         var spans = new List<RubySpanDto>();
+        var position = 0;
         foreach (var division in divisions)
         {
             foreach (var element in division)
@@ -113,6 +114,14 @@ public sealed class JapaneseRubyService : IDisposable
                 {
                     continue;
                 }
+
+                var start = line.IndexOf(surface, position, StringComparison.Ordinal);
+                if (start > position)
+                {
+                    spans.Add(new RubySpanDto(line[position..start], null));
+                }
+
+                position = start + surface.Length;
 
                 var reading = target switch
                 {
@@ -125,6 +134,11 @@ public sealed class JapaneseRubyService : IDisposable
                     : null;
                 spans.Add(new RubySpanDto(surface, ruby));
             }
+        }
+
+        if (position < line.Length)
+        {
+            spans.Add(new RubySpanDto(line[position..], null));
         }
 
         return spans.Count > 0 ? spans : new[] { new RubySpanDto(line, null) };

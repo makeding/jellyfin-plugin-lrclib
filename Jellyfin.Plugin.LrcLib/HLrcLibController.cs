@@ -73,6 +73,7 @@ public sealed class HLrcLibController : ControllerBase
     /// </summary>
     /// <param name="userId">Optional user identifier; defaults to the authenticated user claim.</param>
     /// <param name="parentId">Optional music library parent identifier.</param>
+    /// <param name="favoritesOnly">Limit results to the user's favorite items.</param>
     /// <param name="searchTerm">Optional title search term.</param>
     /// <param name="sortBy">Optional sort key (SortName, DateCreated, PremiereDate, CommunityRating, Random).</param>
     /// <param name="sortOrder">Optional sort direction (Ascending or Descending).</param>
@@ -85,6 +86,7 @@ public sealed class HLrcLibController : ControllerBase
     public ActionResult<QueryResult<BaseItemDto>> GetLyricItems(
         [FromQuery] Guid? userId = null,
         [FromQuery] Guid? parentId = null,
+        [FromQuery] bool favoritesOnly = false,
         [FromQuery] string? searchTerm = null,
         [FromQuery] string? sortBy = null,
         [FromQuery] string? sortOrder = null,
@@ -101,6 +103,7 @@ public sealed class HLrcLibController : ControllerBase
             IsVirtualItem = false,
             ParentId = parentId ?? Guid.Empty,
             SearchTerm = string.IsNullOrWhiteSpace(searchTerm) ? null : searchTerm.Trim(),
+            IsFavorite = favoritesOnly ? true : null,
         };
 
         var matched = _libraryManager
